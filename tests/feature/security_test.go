@@ -20,7 +20,10 @@ func TestTheSecurityPageRenders(t *testing.T) {
 	user := client.Create(factories.User)
 
 	client.ActingAs(&user).WithSession(confirmedSession(client)).Get("/settings/security").AssertOK().
-		AssertInertia("settings/security")
+		AssertInertia("settings/security").
+		AssertProp("canManageTwoFactor", true).
+		AssertProp("twoFactorEnabled", false).
+		AssertProp("requiresConfirmation", true)
 }
 
 func TestPasswordCanBeUpdated(t *testing.T) {

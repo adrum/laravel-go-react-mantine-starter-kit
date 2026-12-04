@@ -9,6 +9,9 @@ import (
 
 func Edit(r *web.Request) *web.Response {
 	return inertia.Render("settings/security", inertia.Props{
-		"passwordRules": models.PasswordRules,
+		"canManageTwoFactor":   true,
+		"requiresConfirmation": true,
+		"twoFactorEnabled":     r.User[models.User]().HasEnabledTwoFactor(),
+		"passwordRules":        models.PasswordRules,
 	})
 }

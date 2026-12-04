@@ -60,6 +60,13 @@ func Store(r *web.Request) *web.Response {
 
 	_ = rate.Clear(r, key)
 
+	if user.HasEnabledTwoFactor() {
+		r.Session().Put("login.id", user.ID)
+		r.Session().Put("login.remember", form.Remember)
+
+		return web.RedirectRoute("two-factor.login")
+	}
+
 	if err := auth.Login(r, user, form.Remember); err != nil {
 		return web.Fail(err)
 	}

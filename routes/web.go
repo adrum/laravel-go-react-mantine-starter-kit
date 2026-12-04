@@ -14,9 +14,15 @@ import (
 	"app/handlers/passwordresets"
 	"app/handlers/passwords"
 	"app/handlers/profile"
+	"app/handlers/recoverycodes"
 	"app/handlers/registrations"
 	"app/handlers/security"
 	"app/handlers/sessions"
+	"app/handlers/twofactor"
+	"app/handlers/twofactorchallenges"
+	"app/handlers/twofactorconfirmations"
+	"app/handlers/twofactorqrcodes"
+	"app/handlers/twofactorsecretkeys"
 	"app/handlers/verification"
 	"app/handlers/welcome"
 )
@@ -46,6 +52,8 @@ func guestRoutes(route *routing.Router) {
 		route.Get("/reset-password/{token}", passwordresets.Create).Name("password.reset")
 		route.Post("/reset-password", passwordresets.Store).Name("password.update")
 
+		route.Get("/two-factor-challenge", twofactorchallenges.Create).Name("two-factor.login")
+		route.Post("/two-factor-challenge", twofactorchallenges.Store).Name("two-factor.login.store")
 	})
 }
 
@@ -82,4 +90,14 @@ func settingsRoutes(route *routing.Router) {
 	verified.Put("/settings/password", passwords.Update).Name("user-password.update").
 		Middleware(middleware.ThrottlePerMinute(6).WithBucket("password-update"))
 	verified.Inertia("/settings/appearance", "settings/appearance").Name("appearance.edit")
+
+	confirmed := verified.Middleware(passwordconfirmations.Required{})
+
+	confirmed.Post("/user/two-factor-authentication", twofactor.Store).Name("two-factor.enable")
+	confirmed.Delete("/user/two-factor-authentication", twofactor.Destroy).Name("two-factor.disable")
+	confirmed.Post("/user/confirmed-two-factor-authentication", twofactorconfirmations.Store).Name("two-factor.confirm")
+	confirmed.Get("/user/two-factor-qr-code", twofactorqrcodes.Show).Name("two-factor.qr-code")
+	confirmed.Get("/user/two-factor-secret-key", twofactorsecretkeys.Show).Name("two-factor.secret-key")
+	confirmed.Get("/user/two-factor-recovery-codes", recoverycodes.Index).Name("two-factor.recovery-codes")
+	confirmed.Post("/user/two-factor-recovery-codes", recoverycodes.Store).Name("two-factor.regenerate-recovery-codes")
 }

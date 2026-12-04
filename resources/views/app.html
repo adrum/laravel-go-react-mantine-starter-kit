@@ -1,16 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{{if eq .Data.appearance "dark"}} data-mantine-color-scheme="dark"{{end}}>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="icon" href="/favicon.ico">
+
+        <script>
+            (function () {
+                const appearance = '{{or .Data.appearance "system"}}';
+
+                if (appearance === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.setAttribute('data-mantine-color-scheme', 'dark');
+                }
+            })();
+        </script>
+
+        <style>
+            html {
+                background-color: oklch(1 0 0);
+            }
+
+            html[data-mantine-color-scheme="dark"] {
+                background-color: oklch(0.145 0 0);
+            }
+        </style>
+
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600">
+
         {{viteReactRefresh}}
-        {{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
+        {{vite "resources/css/app.css" "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
         {{.Head}}
     </head>
-    <body class="antialiased">
+    <body class="font-sans antialiased">
         {{.Body}}
     </body>
 </html>

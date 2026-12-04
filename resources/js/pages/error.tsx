@@ -1,21 +1,28 @@
-interface Props {
-    error: {
-        status: number;
-        message: string;
-    };
-}
+import { Head, Link } from '@inertiajs/react';
+import { Button, Text, Title } from '@mantine/core';
+import { home } from '@/routes';
+
+type Props = {
+  error: {
+    status: number;
+    message: string;
+  };
+};
 
 export default function Error({ error }: Props) {
-    return (
-        <>
-            <div className="flex min-h-screen items-center justify-center bg-white px-6 text-[#1b1b18]">
-                <main className="flex items-center gap-4 text-[#706f6c]">
-                    <span className="border-r border-[#1b1b18]/10 pr-4 text-lg font-medium text-[#1b1b18]">
-                        {error.status}
-                    </span>
-                    <p className="text-sm">{error.message}</p>
-                </main>
-            </div>
-        </>
-    );
+  return (
+    <>
+      <Head title={`${error.status} ${error.message}`} />
+
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
+        <Title order={1} className="text-6xl! font-semibold!">
+          {error.status}
+        </Title>
+        <Text c="dimmed">{error.message}</Text>
+        <Button component={Link} href={home().url} variant="default">
+          Go home
+        </Button>
+      </div>
+    </>
+  );
 }

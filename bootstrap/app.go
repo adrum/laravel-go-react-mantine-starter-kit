@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/inertia"
+	"go.laravel.com/middleware"
 	"go.laravel.com/web"
 
 	"app/commands"
@@ -30,12 +31,17 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			m.Replace(middleware.EncryptCookies{Except: []string{"appearance", "sidebar_state"}})
+
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
-				Share:     share,
-				ErrorPage: "Error",
+				Share:          share,
+				ErrorPage:      "error",
+				EncryptHistory: true,
 			})
+
+			m.Web.Append(web.MiddlewareFunc(shareAppearance))
 		},
 		Views: resources.Views,
 
@@ -55,7 +61,23 @@ func Options() laravel.Options {
 
 func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{
-		"name":   config.From(r).App.Name,
-		"status": r.Session().Get("status"),
+		"name":        config.From(r).App.Name,
+		"status":      r.Session().Get("status"),
+		"auth.user":   models.CurrentUser(r),
+		"sidebarOpen": cookieOr(r, "sidebar_state", "true") == "true",
 	}, nil
+}
+
+func shareAppearance(r *web.Request, next web.Next) *web.Response {
+	inertia.ViewData(r, "appearance", cookieOr(r, "appearance", "system"))
+
+	return next(r)
+}
+
+func cookieOr(r *web.Request, name, fallback string) string {
+	if c, err := r.Cookie(name); err == nil && c.Value != "" {
+		return c.Value
+	}
+
+	return fallback
 }

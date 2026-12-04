@@ -7,5 +7,5 @@ import (
 )
 
 func Show(r *web.Request) *web.Response {
-	return inertia.Render("Welcome", inertia.Props{"laravelVersion": laravel.Version})
+	return inertia.Render("welcome", inertia.Props{"laravelVersion": laravel.Version})
 }

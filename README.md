@@ -1,34 +1,46 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel for Go + React (Mantine) Starter Kit
 
-## About Laravel
+## Introduction
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+A React starter kit for [Laravel for Go](https://laravel.com/go/docs), providing a robust, modern starting point for building Go applications with a React frontend using [Inertia](https://inertiajs.com).
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+Inertia allows you to build modern, single-page React applications using classic server-side routing and handlers. This lets you enjoy the frontend power of React combined with the backend productivity of Laravel for Go and lightning-fast Vite compilation.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+This starter kit is built on the official [Laravel for Go application skeleton](https://github.com/laravel/go) and utilizes React 19, TypeScript, Tailwind, and the [Mantine](https://mantine.dev) component library. It includes login, registration, password reset, email verification, password confirmation, two-factor authentication, and profile, security, and appearance settings.
 
-## Learning Laravel
+## Getting Started
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+The Laravel installer's `--using` option only supports PHP starter kits, so clone this repository instead:
 
-## Code of Conduct
+```bash
+git clone https://github.com/adrum/laravel-go-react-mantine-starter-kit.git example-app
+cd example-app
+rm -rf .git && git init
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+cp .env.example .env
+laravel key:generate
+laravel migrate
 
-## Security Vulnerabilities
+npm install
+laravel dev
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+If you don't have the [Laravel CLI](https://laravel.com/go/docs/installation) installed, use `go run .` in place of `laravel` (for example, `go run . migrate`) and `npm run dev` in place of `laravel dev`.
+
+## Documentation
+
+Documentation for Laravel for Go can be found on the [Laravel website](https://laravel.com/go/docs). This project is not an official Laravel starter kit, but the [React starter kit documentation](https://laravel.com/docs/starter-kits) covers most of the frontend.
+
+## Other Starter Kits
+
+Check out my other Laravel starter kits:
+
+- [Laravel React (Mantine) Starter Kit](https://github.com/adrum/laravel-react-mantine-starter-kit): The official Laravel React starter kit, with [Mantine](https://mantine.dev) in place of shadcn/ui.
+- [Laravel for Rust + React (Mantine) Starter Kit](https://github.com/adrum/laravel-rust-react-mantine-starter-kit): Laravel for Rust and Inertia with [Mantine](https://mantine.dev).
+- [Laravel Jetstream + React (TypeScript) Starter Kit](https://github.com/adrum/laravel-jetstream-react-typescript): Jetstream and Inertia with [HeadlessUI](https://headlessui.com), the closest match to what Jetstream generates.
+- [Laravel Jetstream + React (Mantine) Starter Kit](https://github.com/adrum/laravel-jetstream-react-mantine): Jetstream and Inertia with [Mantine](https://mantine.dev).
+- [Laravel Jetstream + React (shadcn/ui) Starter Kit](https://github.com/adrum/laravel-jetstream-react-shadcn): Jetstream and Inertia with [shadcn/ui](https://ui.shadcn.com).
 
 ## License
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The Laravel for Go + React (Mantine) starter kit is open-sourced software licensed under the MIT license.
